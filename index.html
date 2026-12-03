@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roller Coaster Polynomials</title>
+<meta name="description" content="Algebra 2 project: design a roller coaster and model it with a polynomial.">
+<style>
+:root{
+  --bg:#F3F6FA; --surface:#FFFFFF; --ink:#14263A; --muted:#51647A; --line:#D3DEE8;
+  --accent:#1F4E79; --accent-2:#2E75B6; --accent-ink:#FFFFFF; --soft:#E4EEF8;
+  --curve:#C4501B; --ground:#7A8DA0; --tunnel:#D8E3EE; --ok:#1F7445; --warn:#A86B00;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1824; --surface:#142536; --ink:#E5EDF4; --muted:#9DB0C3; --line:#29425A;
+    --accent:#7DB8EC; --accent-2:#9FCBF2; --accent-ink:#0A1A29; --soft:#1B3249;
+    --curve:#FF8A52; --ground:#6E89A1; --tunnel:#1C3247; --ok:#6FD39A; --warn:#F0B44C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1824; --surface:#142536; --ink:#E5EDF4; --muted:#9DB0C3; --line:#29425A;
+  --accent:#7DB8EC; --accent-2:#9FCBF2; --accent-ink:#0A1A29; --soft:#1B3249;
+  --curve:#FF8A52; --ground:#6E89A1; --tunnel:#1C3247; --ok:#6FD39A; --warn:#F0B44C;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--accent-2)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:48px 0 20px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0 0 12px;color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);max-width:640px;margin:0}
+h2{font-size:24px;margin:0 0 14px;color:var(--accent)}
+h3{font-size:18px;margin:0 0 6px}
+section{margin:28px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.graph svg{width:100%;height:auto;display:block}
+.graph figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.eq{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--soft);padding:2px 6px;border-radius:6px;word-break:break-word}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.req{display:flex;gap:12px;align-items:flex-start}
+.req .n{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
+.req p{margin:0;color:var(--muted);font-size:15px}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin:0 0 8px}
+.files{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.file{display:flex;flex-direction:column;gap:6px}
+.file p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;text-align:center}
+.btn.alt{background:transparent;color:var(--accent-2);border:1px solid var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+td.pts{font-weight:700;white-space:nowrap}
+.tip{border-left:5px solid var(--warn)}
+.check{border-left:5px solid var(--ok)}
+.tablewrap{overflow-x:auto}
+footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Algebra 2 · Polynomial Functions</p>
+  <h1>Roller Coaster Polynomials</h1>
+  <p class="lede">Design your own roller coaster and model it with a polynomial. Time in seconds goes on the x-axis and height in feet goes on the y-axis.</p>
+</header>
+
+<section>
+  <figure class="card graph" style="margin:0">
+    <svg viewBox="0 0 640 262" role="img" aria-labelledby="gt gd">
+      <title id="gt">Sample coaster graph</title>
+      <desc id="gd">A degree-5 polynomial starting on an 80 foot platform, climbing to a 188 foot hill, dropping into a tunnel, rising to a small hill, dropping into a deeper tunnel, and ending on the ground at 130 seconds.</desc>
+      <rect x="40" y="181.3" width="580" height="58.7" fill="var(--tunnel)"/>
+      <g stroke="var(--line)" stroke-width="1">
+        <line x1="40" y1="34.7" x2="620" y2="34.7"/><line x1="40" y1="71.3" x2="620" y2="71.3"/>
+        <line x1="40" y1="108" x2="620" y2="108"/><line x1="40" y1="144.7" x2="620" y2="144.7"/>
+        <line x1="40" y1="218" x2="620" y2="218"/>
+      </g>
+      <line x1="40" y1="181.3" x2="620" y2="181.3" stroke="var(--ground)" stroke-width="2"/>
+      <line x1="40" y1="20" x2="40" y2="240" stroke="var(--ground)" stroke-width="2"/>
+      <g fill="var(--muted)" font-size="12" text-anchor="end">
+        <text x="34" y="38.7">200</text><text x="34" y="75.3">150</text><text x="34" y="112">100</text>
+        <text x="34" y="148.7">50</text><text x="34" y="185.3">0</text><text x="34" y="222">−50</text>
+      </g>
+      <text x="48" y="234" fill="var(--muted)" font-size="12">tunnel (below ground)</text>
+      <path d="M40.0 122.7L42.2 114.8L44.5 107.4L46.7 100.5L48.9 94.1L51.2 88.1L53.4 82.6L55.6 77.5L57.8 72.8L60.1 68.5L62.3 64.6L64.5 61.1L66.8 57.9L69.0 55.1L71.2 52.6L73.5 50.5L75.7 48.6L77.9 47.0L80.2 45.8L82.4 44.8L84.6 44.1L86.8 43.6L89.1 43.3L91.3 43.3L93.5 43.6L95.8 44.0L98.0 44.6L100.2 45.5L102.5 46.5L104.7 47.6L106.9 49.0L109.2 50.5L111.4 52.1L113.6 53.9L115.8 55.9L118.1 57.9L120.3 60.1L122.5 62.3L124.8 64.7L127.0 67.2L129.2 69.7L131.5 72.3L133.7 75.0L135.9 77.8L138.2 80.6L140.4 83.5L142.6 86.4L144.8 89.3L147.1 92.3L149.3 95.4L151.5 98.4L153.8 101.5L156.0 104.6L158.2 107.7L160.5 110.8L162.7 113.9L164.9 116.9L167.2 120.0L169.4 123.1L171.6 126.2L173.8 129.2L176.1 132.2L178.3 135.2L180.5 138.2L182.8 141.1L185.0 144.0L187.2 146.8L189.5 149.7L191.7 152.4L193.9 155.1L196.2 157.8L198.4 160.4L200.6 163.0L202.8 165.5L205.1 167.9L207.3 170.3L209.5 172.7L211.8 174.9L214.0 177.1L216.2 179.3L218.5 181.3L220.7 183.3L222.9 185.3L225.2 187.1L227.4 188.9L229.6 190.7L231.8 192.3L234.1 193.9L236.3 195.4L238.5 196.8L240.8 198.2L243.0 199.5L245.2 200.7L247.5 201.9L249.7 202.9L251.9 204.0L254.2 204.9L256.4 205.7L258.6 206.5L260.8 207.3L263.1 207.9L265.3 208.5L267.5 209.0L269.8 209.5L272.0 209.8L274.2 210.1L276.5 210.4L278.7 210.6L280.9 210.7L283.2 210.8L285.4 210.8L287.6 210.7L289.8 210.6L292.1 210.5L294.3 210.2L296.5 210.0L298.8 209.6L301.0 209.3L303.2 208.8L305.5 208.4L307.7 207.9L309.9 207.3L312.2 206.7L314.4 206.1L316.6 205.4L318.8 204.7L321.1 204.0L323.3 203.2L325.5 202.4L327.8 201.6L330.0 200.7L332.2 199.8L334.5 199.0L336.7 198.0L338.9 197.1L341.2 196.1L343.4 195.2L345.6 194.2L347.8 193.2L350.1 192.2L352.3 191.2L354.5 190.2L356.8 189.2L359.0 188.2L361.2 187.2L363.5 186.2L365.7 185.2L367.9 184.2L370.2 183.2L372.4 182.3L374.6 181.3L376.8 180.4L379.1 179.5L381.3 178.6L383.5 177.7L385.8 176.9L388.0 176.0L390.2 175.2L392.5 174.5L394.7 173.7L396.9 173.0L399.2 172.3L401.4 171.7L403.6 171.1L405.8 170.5L408.1 170.0L410.3 169.5L412.5 169.0L414.8 168.6L417.0 168.3L419.2 167.9L421.5 167.7L423.7 167.4L425.9 167.2L428.2 167.1L430.4 167.0L432.6 167.0L434.8 167.0L437.1 167.1L439.3 167.2L441.5 167.3L443.8 167.6L446.0 167.8L448.2 168.2L450.5 168.5L452.7 169.0L454.9 169.4L457.2 170.0L459.4 170.6L461.6 171.2L463.8 171.9L466.1 172.6L468.3 173.4L470.5 174.2L472.8 175.1L475.0 176.0L477.2 177.0L479.5 178.0L481.7 179.1L483.9 180.2L486.2 181.3L488.4 182.5L490.6 183.7L492.8 185.0L495.1 186.3L497.3 187.6L499.5 188.9L501.8 190.3L504.0 191.7L506.2 193.1L508.5 194.5L510.7 196.0L512.9 197.4L515.2 198.9L517.4 200.4L519.6 201.8L521.8 203.3L524.1 204.8L526.3 206.2L528.5 207.7L530.8 209.1L533.0 210.5L535.2 211.9L537.5 213.2L539.7 214.5L541.9 215.8L544.2 217.0L546.4 218.2L548.6 219.3L550.8 220.3L553.1 221.3L555.3 222.2L557.5 223.0L559.8 223.7L562.0 224.3L564.2 224.9L566.5 225.3L568.7 225.6L570.9 225.8L573.2 225.8L575.4 225.7L577.6 225.5L579.8 225.1L582.1 224.6L584.3 223.8L586.5 222.9L588.8 221.9L591.0 220.6L593.2 219.1L595.5 217.4L597.7 215.4L599.9 213.3L602.2 210.8L604.4 208.2L606.6 205.2L608.8 202.0L611.1 198.5L613.3 194.7L615.5 190.6L617.8 186.1L620.0 181.3" fill="none" stroke="var(--curve)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="var(--curve)">
+        <circle cx="40" cy="122.7" r="5"/><circle cx="90.4" cy="43.3" r="5"/><circle cx="284.5" cy="210.8" r="5"/>
+        <circle cx="433.1" cy="167" r="5"/><circle cx="572.7" cy="225.8" r="5"/><circle cx="620" cy="181.3" r="5"/>
+      </g>
+      <g fill="var(--ink)" font-size="12" font-weight="600">
+        <text x="48" y="139">platform 80 ft</text>
+        <text x="100" y="38">max (11.3, 188.2)</text>
+        <text x="284.5" y="200" text-anchor="middle">min (54.8, −40.2)</text>
+        <text x="433.1" y="157" text-anchor="middle">max (88.1, 19.6)</text>
+        <text x="560" y="214" text-anchor="end">min (119.4, −60.7)</text>
+      </g>
+      <text x="330" y="258" fill="var(--muted)" font-size="12" text-anchor="middle">time (seconds), 0 to 130</text>
+    </svg>
+    <figcaption>Sample coaster: <span class="eq">y = 6.8376×10⁻⁷ (x + 3)(x − 40)(x − 75)(x − 100)(x − 130)</span>. It has 4 turning points, two tunnels, and ends on the ground at 130 seconds.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Design requirements</h2>
+  <div class="grid">
+    <div class="card req"><span class="n">1</span><div><h3>At least 2 minutes</h3><p>The ride ends at time T ≥ 120 seconds. Your domain is [0, T].</p></div></div>
+    <div class="card req"><span class="n">2</span><div><h3>3+ turning points</h3><p>At least 3 hills and valleys between 0 and T, so you need degree 4 or higher.</p></div></div>
+    <div class="card req"><span class="n">3</span><div><h3>A tunnel</h3><p>Part of the ride goes below ground (y &lt; 0).</p></div></div>
+    <div class="card req"><span class="n">4</span><div><h3>A platform</h3><p>The ride starts above ground: f(0) &gt; 0.</p></div></div>
+    <div class="card req"><span class="n">5</span><div><h3>Based in reality</h3><p>Research real coasters. The tallest ever built are about 450 ft, and Goliath is 200 ft.</p></div></div>
+    <div class="card req"><span class="n">6</span><div><h3>Labeled graph</h3><p>Title, axes with units and scale, zeros with multiplicity, and labeled maximums and minimums.</p></div></div>
+  </div>
+</section>
+
+<section class="card tip">
+  <h2>Tip: make your hills realistic</h2>
+  <p style="margin:0">Polynomials get very steep near their ends. If all your zeros are far from time 0, your platform ends up huge and your middle hills only a few feet tall. Try putting one zero just <strong>before</strong> the ride starts, like x = −3, and adjust your zeros in Desmos before you do any multiplying. Keep at least 4 significant figures in your a-value.</p>
+</section>
+
+<section class="card">
+  <h2>Deliverables (in this order)</h2>
+  <ol class="steps">
+    <li><strong>Rough sketch:</strong> platform height, zeros with multiplicity, maximums and minimums, and the tunnel.</li>
+    <li><strong>Factored form → a-value → standard form</strong>, with a Desmos screenshot.</li>
+    <li><strong>Division check:</strong> long or synthetic division by one of your factors.</li>
+    <li><strong>End behavior</strong> of the whole polynomial.</li>
+    <li><strong>Domain and range of the ride</strong> (no ∞).</li>
+    <li><strong>Intervals of increase and decrease</strong> during the ride.</li>
+    <li><strong>Final graph</strong>, neat, accurate and colorful.</li>
+  </ol>
+  <p style="margin:14px 0 0;color:var(--muted)">Before you turn it in, submit the <strong>Coaster Check</strong> Google Form your teacher shares. It checks your polynomial against every requirement.</p>
+</section>
+
+<section class="card">
+  <h2>Rubric (100 points)</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Category</th><th>What's scored</th><th>Points</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Calculations</strong> (×12)</td><td>Zeros &amp; multiplicity, factored form, a-value, standard form, division check</td><td class="pts">48</td></tr>
+      <tr><td><strong>Graph</strong> (×8)</td><td>3+ turning points, labeled axes with units, zeros with multiplicity, labeled max/mins, title, platform height, tunnel</td><td class="pts">32</td></tr>
+      <tr><td><strong>Questions</strong> (×4)</td><td>End behavior, domain and range, intervals of increase and decrease</td><td class="pts">16</td></tr>
+      <tr><td><strong>Presentation</strong> (×1)</td><td>Neat, colorful, all 7 parts in order, easy to read</td><td class="pts">4</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Project files</h2>
+  <div class="files">
+    <div class="card file">
+      <span class="tag">For students</span>
+      <h3>Project handout &amp; rubric</h3>
+      <p>Requirements, the 7 deliverables, how to type equations into the form, the full rubric, and a self-check list.</p>
+      <a class="btn" href="roller-coaster-project/Roller_Coaster_Project_Revised.docx" download>Download (.docx)</a>
+    </div>
+    <div class="card file">
+      <span class="tag">For teachers</span>
+      <h3>Coaster Checker teacher guide</h3>
+      <p>Setup steps, two sample submissions to test with, and how to read the color-coded results.</p>
+      <a class="btn" href="roller-coaster-project/Coaster_Checker_Teacher_Guide.docx" download>Download (.docx)</a>
+    </div>
+    <div class="card file">
+      <span class="tag">For teachers</span>
+      <h3>Coaster Checker script</h3>
+      <p>A Google Apps Script that builds the student Google Form and automatically checks every submission in a Google Sheet.</p>
+      <div class="btns">
+        <a class="btn" href="https://github.com/TMoulaison100/Polynomials/blob/main/roller-coaster-project/CoasterChecker.gs">View &amp; copy</a>
+        <a class="btn alt" href="https://raw.githubusercontent.com/TMoulaison100/Polynomials/main/roller-coaster-project/CoasterChecker.gs">Plain text</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card check">
+  <h2>How the Coaster Checker works</h2>
+  <p style="margin-top:0">Students enter their factored form, standard form and answers in a Google Form. For each submission, the linked Google Sheet:</p>
+  <ul style="margin:0;padding-left:22px">
+    <li>expands the factored form and compares it to the student's standard form, term by term</li>
+    <li>checks the a-value against the point the student used</li>
+    <li>checks ride length, turning points, tunnel, platform and realistic heights</li>
+    <li>checks the student's end behavior, turning points and range</li>
+    <li>builds an answer key for each student's own coaster (intervals, range, domain)</li>
+  </ul>
+  <p style="margin-bottom:0"><strong>Setup:</strong> make a blank Google Sheet → Extensions → Apps Script → paste the script → save → refresh the sheet → <em>Coaster Checker → 1. Create student form</em>. The teacher guide has the details.</p>
+</section>
+
+<footer>Roller Coaster Polynomial Project · Algebra 2</footer>
+</div>
+</body>
+</html>
